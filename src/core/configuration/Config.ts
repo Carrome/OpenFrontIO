@@ -382,7 +382,7 @@ export class Config {
         info = {
           cost: this.costWrapper(
             (numUnits: number) =>
-              Math.min(1_000_000, Math.pow(2, numUnits) * 125_000),
+              Math.min(500_000, Math.pow(2, numUnits) * 62_500),
             UnitType.City,
           ),
           constructionDuration: this.instantBuild() ? 0 : 2 * 10,
