@@ -33,6 +33,7 @@ export default [
             "__mocks__/fileMock.js",
             "eslint.config.js",
             "scripts/sync-assets.mjs",
+            "scripts/add-airport-icon.mjs",
           ],
         },
         tsconfigRootDir: import.meta.dirname,

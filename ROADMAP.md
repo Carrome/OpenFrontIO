@@ -16,12 +16,20 @@ projeto (arquitetura, testes, comandos).
 
 ## 1. Aviação (Aeroporto + Avião de Defesa + Anti-Aérea + Avião Bombardeiro)
 
-**Status:** Em design
+**Status:** Em implementação (1.1 concluída na Etapa 8; 1.2–1.4 ainda em design)
 
 Feature composta em quatro partes interdependentes. Os aviões só fazem
 sentido com o aeroporto (que os produz) e a anti-aérea (que os combate).
 
 ### 1.1 Aeroporto (`UnitType.Airport`)
+
+**Status: Concluída (Etapa 8).** Custo: base 150_000, dobrando por unidade
+construída, teto 1_000_000 (`Config.ts`, `costWrapper`); construção em 50
+ticks; upgradable (nível = futuro número de slots de avião, ainda não
+consumido — ver 1.2). Ícone próprio no menu de construção e no mapa
+(atlas WebGL ganhou uma 7ª coluna via `scripts/add-airport-icon.mjs`).
+`airportRange()`/círculo de alcance ficou de fora de propósito — só faz
+sentido junto da Etapa 9 (posicionamento de avião).
 
 - Estrutura terrestre, mesmo padrão de `Factory`/`Port`: custo escalonado
   por quantidade construída, `constructionDuration`, `upgradable: true`.
