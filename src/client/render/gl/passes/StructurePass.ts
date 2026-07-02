@@ -16,6 +16,7 @@
 
 import type { GhostPreviewData, RendererConfig, UnitState } from "../../types";
 import {
+  UT_AIRPLANE,
   UT_AIRPORT,
   UT_CITY,
   UT_DEFENSE_POST,
@@ -51,6 +52,7 @@ const STRUCTURE_ORDER = [
   UT_SAM_LAUNCHER,
   UT_MISSILE_SILO,
   UT_AIRPORT,
+  UT_AIRPLANE,
 ] as const;
 
 const ATLAS_COLS = STRUCTURE_ORDER.length;

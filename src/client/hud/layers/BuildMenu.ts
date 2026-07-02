@@ -26,6 +26,7 @@ import {
 import { UIState } from "../../UIState";
 import { renderNumber } from "../../Utils";
 import { GameView } from "../../view";
+const airplaneIcon = assetUrl("images/AirplaneIconWhite.svg");
 const airportIcon = assetUrl("images/AirportIconWhite.svg");
 const warshipIcon = assetUrl("images/BattleshipIconWhite.svg");
 const cityIcon = assetUrl("images/CityIconWhite.svg");
@@ -124,6 +125,13 @@ export const buildTable: BuildItemDisplay[][] = [
       icon: airportIcon,
       description: "build_menu.desc.airport",
       key: "unit_type.airport",
+      countable: true,
+    },
+    {
+      unitType: UnitType.Airplane,
+      icon: airplaneIcon,
+      description: "build_menu.desc.airplane",
+      key: "unit_type.airplane",
       countable: true,
     },
   ],

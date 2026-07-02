@@ -1,5 +1,6 @@
 import { Execution, Game, Player, Tick, Unit, UnitType } from "../game/Game";
 import { TileRef } from "../game/GameMap";
+import { AirplaneExecution } from "./AirplaneExecution";
 import { AirportExecution } from "./AirportExecution";
 import { CityExecution } from "./CityExecution";
 import { DefensePostExecution } from "./DefensePostExecution";
@@ -148,6 +149,9 @@ export class ConstructionExecution implements Execution {
       case UnitType.Airport:
         this.mg.addExecution(new AirportExecution(this.structure!));
         break;
+      case UnitType.Airplane:
+        this.mg.addExecution(new AirplaneExecution(this.structure!));
+        break;
       default:
         console.warn(
           `unit type ${this.constructionType} cannot be constructed`,
@@ -165,6 +169,7 @@ export class ConstructionExecution implements Execution {
       case UnitType.City:
       case UnitType.Factory:
       case UnitType.Airport:
+      case UnitType.Airplane:
         return true;
       default:
         return false;

@@ -34,6 +34,7 @@ export default [
             "eslint.config.js",
             "scripts/sync-assets.mjs",
             "scripts/add-airport-icon.mjs",
+            "scripts/add-airplane-icon.mjs",
           ],
         },
         tsconfigRootDir: import.meta.dirname,

@@ -61,6 +61,7 @@
   },
   "build_menu": {
     "desc": {
+      "airplane": "Defends nearby borders while parked within an airport's range",
       "airport": "Unlocks airplane slots as it levels up",
       "atom_bomb": "Small explosion",
       "city": "Increases max population",
@@ -1344,6 +1345,7 @@
     "yes": "Yes"
   },
   "unit_type": {
+    "airplane": "Airplane",
     "airport": "Airport",
     "atom_bomb": "Atom Bomb",
     "boat": "Boat",

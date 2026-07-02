@@ -394,6 +394,7 @@ function getAllEnabledUnits(
 
   if (myPlayer) {
     Structures.types.forEach(addIfEnabled);
+    addIfEnabled(UnitType.Airplane);
   } else {
     BuildableAttacks.types.forEach(addIfEnabled);
   }
@@ -497,6 +498,10 @@ const donateGoldRadialElement: MenuElement = {
   },
 };
 
+function isDeletableUnitType(type: UnitType): boolean {
+  return Structures.has(type) || type === UnitType.Airplane;
+}
+
 export const deleteUnitElement: MenuElement = {
   id: Slot.Delete,
   name: "delete",
@@ -528,7 +533,7 @@ export const deleteUnitElement: MenuElement = {
         (unit) =>
           !unit.isUnderConstruction() &&
           unit.markedForDeletion() === false &&
-          Structures.has(unit.type()) &&
+          isDeletableUnitType(unit.type()) &&
           params.game.manhattanDist(unit.tile(), params.tile) <=
             DELETE_SELECTION_RADIUS,
       );
@@ -555,7 +560,7 @@ export const deleteUnitElement: MenuElement = {
         (unit) =>
           !unit.isUnderConstruction() &&
           unit.markedForDeletion() === false &&
-          Structures.has(unit.type()) &&
+          isDeletableUnitType(unit.type()) &&
           params.game.manhattanDist(unit.tile(), params.tile) <=
             DELETE_SELECTION_RADIUS,
       );

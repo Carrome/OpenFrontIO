@@ -155,6 +155,22 @@ export class Config {
     return 3;
   }
 
+  airportRange(): number {
+    return 45;
+  }
+
+  airplaneDefenseRange(): number {
+    return 20;
+  }
+
+  airplaneDefenseBonus(): number {
+    return 3;
+  }
+
+  airplaneSpeedBonus(): number {
+    return 2;
+  }
+
   playerTeams(): TeamCountConfig {
     return this._gameConfig.playerTeams ?? 0;
   }
@@ -412,6 +428,15 @@ export class Config {
           upgradable: true,
         };
         break;
+      case UnitType.Airplane:
+        info = {
+          cost: this.costWrapper(
+            (numUnits: number) => 100_000 + 20_000 * numUnits,
+            UnitType.Airplane,
+          ),
+          constructionDuration: this.instantBuild() ? 0 : 5 * 10,
+        };
+        break;
       case UnitType.Train:
         info = {
           cost: () => 0n,
@@ -613,6 +638,18 @@ export class Config {
         if (dp.unit.owner() === defender) {
           mag *= this.defensePostDefenseBonus();
           speed *= this.defensePostSpeedBonus();
+          break;
+        }
+      }
+
+      for (const ap of gm.nearbyUnits(
+        tileToConquer,
+        gm.config().airplaneDefenseRange(),
+        UnitType.Airplane,
+      )) {
+        if (ap.unit.owner() === defender) {
+          mag *= this.airplaneDefenseBonus();
+          speed *= this.airplaneSpeedBonus();
           break;
         }
       }

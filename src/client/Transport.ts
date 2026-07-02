@@ -171,6 +171,13 @@ export class MoveWarshipIntentEvent implements GameEvent {
   ) {}
 }
 
+export class MoveAirplaneIntentEvent implements GameEvent {
+  constructor(
+    public readonly unitId: number,
+    public readonly tile: number,
+  ) {}
+}
+
 export class SendKickPlayerIntentEvent implements GameEvent {
   constructor(public readonly target: string) {}
 }
@@ -260,6 +267,10 @@ export class Transport {
 
     this.eventBus.on(MoveWarshipIntentEvent, (e) => {
       this.onMoveWarshipEvent(e);
+    });
+
+    this.eventBus.on(MoveAirplaneIntentEvent, (e) => {
+      this.onMoveAirplaneEvent(e);
     });
 
     this.eventBus.on(SendDeleteUnitIntentEvent, (e) =>
@@ -641,6 +652,14 @@ export class Transport {
     this.sendIntent({
       type: "move_warship",
       unitIds: event.unitIds,
+      tile: event.tile,
+    });
+  }
+
+  private onMoveAirplaneEvent(event: MoveAirplaneIntentEvent) {
+    this.sendIntent({
+      type: "move_airplane",
+      unitId: event.unitId,
       tile: event.tile,
     });
   }

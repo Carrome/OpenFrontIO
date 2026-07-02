@@ -1381,6 +1381,8 @@ export class PlayerImpl implements Player {
       case UnitType.Factory:
       case UnitType.Airport:
         return this.landBasedStructureSpawn(targetTile, validTiles);
+      case UnitType.Airplane:
+        return this.airplaneSpawn(targetTile, validTiles);
       default:
         assertNever(unitType);
     }
@@ -1490,6 +1492,47 @@ export class PlayerImpl implements Player {
       return false;
     }
     return tiles[0];
+  }
+
+  findAirportForAirplane(tile: TileRef, excludeAirplane?: Unit): Unit | false {
+    const mg = this.mg;
+    const range = mg.config().airportRange();
+
+    const candidates = mg
+      .nearbyUnits(
+        tile,
+        range,
+        UnitType.Airport,
+        ({ unit }) => unit.owner() === this,
+      )
+      .sort((a, b) => a.distSquared - b.distSquared);
+
+    for (const { unit: airport } of candidates) {
+      const occupied = mg.nearbyUnits(
+        airport.tile(),
+        range,
+        UnitType.Airplane,
+        ({ unit }) => unit.owner() === this && unit !== excludeAirplane,
+        true,
+      ).length;
+      if (occupied < airport.level()) {
+        return airport;
+      }
+    }
+    return false;
+  }
+
+  private airplaneSpawn(
+    tile: TileRef,
+    validTiles: TileRef[] | null,
+  ): TileRef | false {
+    const tiles = validTiles ?? this.validStructureSpawnTiles(tile);
+    for (const t of tiles) {
+      if (this.findAirportForAirplane(t) !== false) {
+        return t;
+      }
+    }
+    return false;
   }
 
   private validStructureSpawnTiles(tile: TileRef): TileRef[] {

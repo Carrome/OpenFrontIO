@@ -184,6 +184,7 @@ export enum UnitType {
   Train = "Train",
   Factory = "Factory",
   Airport = "Airport",
+  Airplane = "Airplane",
 }
 
 export enum TrainType {
@@ -219,6 +220,7 @@ export const Structures = unitTypeGroup([
 export const BuildMenus = unitTypeGroup([
   ...Structures.types,
   ...BuildableAttacks.types,
+  UnitType.Airplane,
 ] as const);
 
 export const PlayerBuildable = unitTypeGroup([
@@ -284,6 +286,8 @@ export interface UnitParamsMap {
   [UnitType.City]: Record<string, never>;
 
   [UnitType.Airport]: Record<string, never>;
+
+  [UnitType.Airplane]: Record<string, never>;
 
   [UnitType.MIRV]: {
     targetTile?: number;
@@ -610,6 +614,13 @@ export interface Player {
   canUpgradeUnit(unit: Unit): boolean;
   upgradeUnit(unit: Unit): void;
   captureUnit(unit: Unit): void;
+
+  // Returns an owned, active Airport within range of `tile` that has a
+  // free airplane slot (level() > active airplanes assigned to it), or
+  // false if none qualifies. Pass the airplane being repositioned as
+  // `excludeAirplane` so it doesn't count against its own airport's
+  // capacity.
+  findAirportForAirplane(tile: TileRef, excludeAirplane?: Unit): Unit | false;
 
   // Relations & Diplomacy
   nearby(): (Player | TerraNullius)[];

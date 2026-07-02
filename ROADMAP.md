@@ -10,13 +10,14 @@ projeto (arquitetura, testes, comandos).
   serve de referência mais próxima para a implementação.
 - **Status**: `Planejado` → `Em design` → `Em implementação` → `Concluído`.
 - Valores numéricos (custo, range, bônus, cooldown) ficam em aberto até a
-  implementação (Etapa 8+); o roadmap fixa a *mecânica*, não os números.
+  implementação (Etapa 8+); o roadmap fixa a _mecânica_, não os números.
 
 ---
 
 ## 1. Aviação (Aeroporto + Avião de Defesa + Anti-Aérea + Avião Bombardeiro)
 
-**Status:** Em implementação (1.1 concluída na Etapa 8; 1.2–1.4 ainda em design)
+**Status:** Em implementação (1.1 concluída na Etapa 8; 1.2 concluída na
+Etapa 9; 1.3–1.4 ainda em design)
 
 Feature composta em quatro partes interdependentes. Os aviões só fazem
 sentido com o aeroporto (que os produz) e a anti-aérea (que os combate).
@@ -45,6 +46,30 @@ sentido junto da Etapa 9 (posicionamento de avião).
   desse círculo não é possível estacionar um avião daquele aeroporto.
 
 ### 1.2 Avião
+
+**Status: Concluída (Etapa 9).** `UnitType.Airplane` implementado como
+unidade construída pelo fluxo padrão de estrutura (`ConstructionExecution`,
+50 ticks), sem barra de vida (`hasHealth() === false`, preparado para a
+Anti-Aérea abater em 1 hit numa etapa futura). Custo linear via
+`costWrapper()`: 100_000 base + 20_000/unidade, sem teto. Validação de
+posicionamento é 100% geométrica (sem "aeroporto pai" armazenado): um
+tile só é válido se estiver dentro de `airportRange()` (45) de um
+Aeroporto ativo do dono com vaga livre — vaga = nº de aviões ativos
+dentro do alcance daquele aeroporto menor que `level()` (nível 1 → 1
+slot, nível 2 → 2 slots...). Bônus de defesa aplicado em
+`Config.attackLogic()` como bloco independente do `DefensePost`
+(`airplaneDefenseRange()` = 20, `airplaneDefenseBonus()` = 3x,
+`airplaneSpeedBonus()` = 2x — somam com o bônus do `DefensePost` quando
+o tile está nos dois alcances). Reposicionamento via intent
+`move_airplane` (`MoveAirplaneExecution`, molde de
+`MoveWarshipExecution`), interação de clique-seleciona-depois-clica-move
+no cliente (não drag-and-drop literal — redução de escopo da v1).
+Correção necessária: como o avião fica fora do grupo `Structures` (evita
+efeitos colaterais de nuke/aliança), `AirplaneExecution.tick()` faz sua
+própria checagem de perda de território (o loop genérico de
+`PlayerExecution.ts` só cobre `Structures`), e `RadialMenuElements.ts`
+ganhou 2 patches pontuais para reconhecer o avião no botão de delete e
+no menu radial rápido.
 
 - Objetivo: retardar o avanço de tropas inimigas (não é uma unidade de
   patrulha autônoma como o Warship).
